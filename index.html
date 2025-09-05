@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sampling Simulator — Population vs Sample (Heights)</title>
+<script src="https://cdn.plot.ly/plotly-2.29.0.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Sampling Simulator — Population vs Sample (Heights)</h1>
+    <p>This app simulates repeatedly sampling people from a large population of human heights (in inches). The top histogram shows the population distribution (fixed). The bottom histogram shows the current sample. Use the slider to change sample size and click <strong>Draw a sample</strong>.</p>
+    <div class="controls">
+      <label>Sample size: <span id="sampsizeLabel">20</span></label>
+      <input id="sampsize" type="range" min="5" max="500" step="1" value="20" />
+      <button id="draw">Draw a sample</button>
+      <button id="reset">Reset population</button>
+    </div>
+    <div class="stats">
+      <div>Population mean: <span id="popMean"></span></div>
+      <div>Sample mean: <span id="sampMean">—</span></div>
+    </div>
+    <div id="plots">
+      <div id="popPlot" class="plot"></div>
+      <div id="sampPlot" class="plot"></div>
+    </div>
+    <footer>
+      <small>Designed to match the Shiny app behaviour: aligned x-axes, vertical mean lines, deterministic seeded shuffle so repeated renders are reproducible for the same question text.</small>
+    </footer>
+  </main>
+<script src="script.js"></script>
+</body>
+</html>
